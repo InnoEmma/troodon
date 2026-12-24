@@ -1,0 +1,21 @@
+# weights and runs
+runs/
+*.ckpt
+*.pt
+*.safetensors
+
+# papers and data
+pdfs/
+papers/pdfs/
+data/
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.ipynb_checkpoints/
+
+# local
+.env
+*.log
