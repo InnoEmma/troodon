@@ -4,6 +4,8 @@ A compact vision-language-action model: a frozen VLM backbone with a flow-matchi
 
 **Status.** Work in progress. The action expert's transformer block is implemented and tested. No training has run yet.
 
+![troodon architecture](assets/architecture.png)
+
 ## What I'm building
 
 troodon takes camera images, a language instruction and proprioception, and predicts the next 50 actions. The vision-language backbone is frozen: SigLIP-base for images and SmolLM2-360M for text, 453M parameters. What I train is a 141.6M action expert plus a 4.08M projector.
