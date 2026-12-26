@@ -34,6 +34,10 @@ python -m pytest tests/test_block.py -q
 
 The tests check the RoPE relative-position property, RMSNorm scale invariance, the causal mask, output shapes, gradients through the stack, the invalid head-divisibility case, and the parameter count.
 
+## Lift data (task 01)
+
+The ACT-style chunking baseline uses the robomimic v0.1 Lift proficient-human dataset (200 demos; recorded on robosuite 1.4.1). The raw file stores states and actions but no images. For the first 50 demos, each recorded state is loaded into a robosuite 1.5.2 / MuJoCo 3.3.7 Lift environment and rendered from the agentview camera at 84×84: 2,476 frames, one per action.
+
 ## Block details
 
 | | |
