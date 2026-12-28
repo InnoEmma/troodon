@@ -25,6 +25,7 @@ I evaluate by task success rate with confidence intervals in simulation. This pr
 ## Repository contents
 
 - `model.py`: RMSNorm, RoPE, grouped-query attention, SwiGLU, the pre-norm block, and the 12-block stack.
+- `data.py`: `ChunkDataset` and `make_chunk` for the Lift replays — image, 16-number proprio, (H, 7) action chunk, mask.
 - `tests/test_block.py`: six tests.
 
 ```bash
@@ -37,6 +38,8 @@ The tests check the RoPE relative-position property, RMSNorm scale invariance, t
 ## Lift data (task 01)
 
 The ACT-style chunking baseline uses the robomimic v0.1 Lift proficient-human dataset (200 demos; recorded on robosuite 1.4.1). The raw file stores states and actions but no images. For the first 50 demos, each recorded state is loaded into a robosuite 1.5.2 / MuJoCo 3.3.7 Lift environment and rendered from the agentview camera at 84×84: 2,476 frames, one per action.
+
+`data.py` builds the training samples from those replays. `ChunkDataset(files, mean, std, H)` returns an image (3×84×84 float32), 16-number proprio, an (H, 7) action chunk and a validity mask. The demos are split by episode — demo_0…44 train (2,239 frames), demo_45…49 test (237) — and actions are normalised with mean/std computed on the train split only. Chunks are zero-padded past the end of a demo and the mask marks the real rows.
 
 ## Block details
 
