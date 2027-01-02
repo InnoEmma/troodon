@@ -1,8 +1,4 @@
-"""ACT-style policy for task 01 (bc_single): image + proprio -> (B, H, 7) actions.
-
-Work in progress. The forward currently slices the sequence before the transformer
-and uses an integer index for the last-H slice; that part is still to be fixed.
-"""
+"""ACT-style policy for task 01 (bc_single): image + proprio -> (B, H, 7) actions."""
 
 import torch
 from torch import nn
@@ -175,8 +171,7 @@ class ActModel(nn.Module):
             1,
         )
 
-        image_propio_q = image_propio_q[:, -self.H, :]
-
         out = self.t(image_propio_q)
+        out = out[:, -self.H:, :]
         out = self.head(out)
         return out
